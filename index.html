@@ -8,6 +8,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- last safety net: if the app script itself never runs (blocked, failed download, old browser),
+         the screen would stay blank. show a message and reload, a kiosk has nobody to press F5 -->
+    <script>
+      setTimeout(function () {
+        var root = document.getElementById('root')
+        if (root && !root.hasChildNodes()) {
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;color:#1c3967;background:#e8f1ff;text-align:center;padding:24px">' +
+            '<h1 style="font-size:20px;margin:0">Infopanel yuklanmadi · The app failed to load</h1>' +
+            '<p style="margin:0">Sahifa 30 soniyada qayta yuklanadi · Reloading in 30 seconds</p></div>'
+          setTimeout(function () { location.reload() }, 30000)
+        }
+      }, 10000)
+    </script>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

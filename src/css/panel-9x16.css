@@ -1,0 +1,35 @@
+/* 9:16 portrait, canvas 1080 × 1920
+   ┌── header (2 lines) ──┐
+   │                      │
+   │   ad 1016 × 1016     │
+   │                      │
+   ├────── route ─────────┤
+   ├────── info ──────────┤
+   └────── ticker ────────┘ */
+
+.stage.panel-9x16 {
+  --fs-header: 40px;
+  --fs-route: 26px;
+  --fs-info-title: 44px;
+  --fs-info-text: 34px;
+  --fs-ticker: 50px;
+  --icon-info: 150px;
+  --dot: 30px;
+
+  grid-template-columns: 1016px;
+  grid-template-rows: 176px 1016px 160px 1fr 116px;
+  grid-template-areas:
+    'header'
+    'media'
+    'route'
+    'info'
+    'ticker';
+}
+
+/* five header items don't fit on one line here: two rows */
+.panel-9x16 .header {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-content: center;
+  justify-content: space-between;
+}

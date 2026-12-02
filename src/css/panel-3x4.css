@@ -1,0 +1,41 @@
+/* 3:4 portrait, canvas 1200 × 1600
+   ┌────── header (2 lines) ──────┐
+   │                              │
+   │       ad 1136 × 852          │
+   │                              │
+   ├─── route ───┬──── info ──────┤
+   └────────── ticker ────────────┘ */
+
+.stage.panel-3x4 {
+  --fs-header: 38px;
+  --fs-route: 28px;
+  --fs-info-title: 34px;
+  --fs-info-text: 27px;
+  --fs-ticker: 46px;
+  --icon-info: 96px;
+  --dot: 26px;
+
+  grid-template-columns: 520px 1fr;
+  grid-template-rows: 172px 852px 1fr 104px;
+  grid-template-areas:
+    'header header'
+    'media  media'
+    'route  info'
+    'ticker ticker';
+}
+
+.panel-3x4 .header {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-content: center;
+  justify-content: space-between;
+}
+
+.panel-3x4 .info {
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.panel-3x4 .info-body { align-items: center; }

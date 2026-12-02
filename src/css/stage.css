@@ -1,0 +1,410 @@
+/* the fixed canvas (components/Stage.tsx) and the look of every zone, in px.
+   where the zones go and how big the text is: css/panel-<ratio>.css, one file per screen.
+   those files set the --fs-* sizes below and the grid areas: header media route next info ticker */
+
+.stage-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000; /* bars around the canvas when the screen's ratio isn't exact */
+}
+
+.stage {
+  /* defaults, every panel-*.css overrides them */
+  --gap: 24px;
+  --radius: 24px;
+  --fs-header: 34px;
+  --fs-route: 28px;
+  --fs-next: 56px;
+  --fs-info-title: 36px;
+  --fs-info-text: 28px;
+  --fs-ticker: 40px;
+  --icon-info: 120px;
+  --dot: 26px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: var(--gap);
+  padding: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: none; /* kiosk: no mouse pointer over the content */
+}
+
+/* background photo, blurred, with the blue glow on top */
+.stage::before,
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+}
+
+.stage::before {
+  background: url('/bg.jpg') center / cover no-repeat;
+  filter: blur(5px) saturate(160%);
+}
+
+.stage::after {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(79, 140, 255, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120, 180, 255, 0.25), transparent 45%),
+    rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- zones: shared glass look ---------- */
+
+.zone {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+}
+
+.header { grid-area: header; }
+.media { grid-area: media; }
+.route { grid-area: route; }
+.next { grid-area: next; }
+.info { grid-area: info; }
+.ticker { grid-area: ticker; }
+
+/* ---------- header ---------- */
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 0 40px;
+  font-size: var(--fs-header);
+}
+
+.header-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 0;
+}
+
+.header-icon {
+  flex-shrink: 0;
+  font-size: 1.5em;
+  color: var(--accent);
+}
+
+.header-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.header-clock .header-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* red dot in the corner: the server didn't answer the last poll (old data is still shown) */
+.header-offline {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+/* ---------- media (ad zone; named "media" so ad blockers leave it alone) ---------- */
+
+.media {
+  position: relative;
+  border: none;
+  background: #0b1a33;
+}
+
+.media-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fade-in 0.6s ease;
+}
+
+.media-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.media-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 2px dashed var(--border);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.media-empty-icon {
+  width: 120px;
+  height: 120px;
+  color: var(--accent);
+}
+
+.media-empty-text {
+  font-size: 40px;
+}
+
+/* ---------- route ---------- */
+
+.route {
+  display: flex;
+  align-items: center;
+  padding: 24px 32px;
+  font-size: var(--fs-route);
+}
+
+.route-list {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.route-stop {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  color: var(--text);
+}
+
+.route-dot {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 5px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.route-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.route-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.route-passed { opacity: 0.45; }
+.route-passed .route-dot { background: var(--accent); }
+
+.route-current .route-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 8px rgba(79, 140, 255, 0.3);
+}
+
+.route-current .route-name { color: var(--accent); }
+
+/* the line between two stops, drawn by the later stop back to the earlier one */
+.route-stop:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  background: var(--border);
+}
+
+.route-passed:not(:first-child)::before,
+.route-current:not(:first-child)::before {
+  background: var(--accent);
+}
+
+/* stops side by side: dot on the line, name and time under it */
+.route-row .route-list {
+  flex-direction: row;
+  height: auto; /* centred in the zone as one block, dots on top */
+}
+
+.route-row .route-stop {
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.route-row .route-stop:not(:first-child)::before {
+  top: calc(var(--dot) / 2 - 3px);
+  right: 50%;
+  width: 100%;
+  height: 6px;
+}
+
+.route-row .route-name {
+  max-width: 100%;
+  padding: 0 6px;
+}
+
+/* stops under each other: dot, name, time on one line */
+.route-column .route-list { flex-direction: column; }
+
+.route-column .route-stop {
+  flex-direction: row;
+  gap: 20px;
+}
+
+.route-column .route-name { flex: 1; }
+
+.route-column .route-stop:not(:first-child)::before {
+  bottom: 50%;
+  left: calc(var(--dot) / 2 - 3px);
+  width: 6px;
+  height: 100%;
+}
+
+/* ---------- next stop ---------- */
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 36px;
+}
+
+.next-icon {
+  flex-shrink: 0;
+  width: calc(var(--fs-next) * 1.4);
+  height: calc(var(--fs-next) * 1.4);
+  color: var(--accent);
+}
+
+.next-body { min-width: 0; }
+
+.next-label {
+  font-size: calc(var(--fs-next) * 0.45);
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.next-name {
+  overflow: hidden;
+  font-size: var(--fs-next);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--accent);
+}
+
+.next-time {
+  font-size: calc(var(--fs-next) * 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- info cards ---------- */
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 40px;
+}
+
+.info-enter { animation: fade-in 0.6s ease; }
+
+.info-icon {
+  flex-shrink: 0;
+  width: var(--icon-info);
+  height: var(--icon-info);
+  color: var(--accent);
+}
+
+.info-icon-muted { opacity: 0.4; }
+
+.info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.info-title,
+.info-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.info-title {
+  font-size: var(--fs-info-title);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.info-text {
+  font-size: var(--fs-info-text);
+  line-height: 1.3;
+  color: var(--muted);
+  opacity: 0.85;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* ---------- ticker ---------- */
+
+.ticker {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-ticker);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker var(--duration) linear infinite;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-right: 1em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.ticker-item::after {
+  content: '';
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
