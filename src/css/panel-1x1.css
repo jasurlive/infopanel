@@ -1,0 +1,27 @@
+/* 1:1 square, canvas 1080 × 1080
+   ┌────────── header ──────────┐
+   │      ad 1016 × 572         │
+   ├────── info ──────┬─ next ──┤
+   └────────── ticker ──────────┘ */
+
+.stage.panel-1x1 {
+  --fs-header: 30px;
+  --fs-next: 36px;
+  --fs-info-title: 28px;
+  --fs-info-text: 22px;
+  --fs-ticker: 36px;
+  --icon-info: 84px;
+
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: 104px 572px 1fr 88px;
+  grid-template-areas:
+    'header header'
+    'media  media'
+    'info   next'
+    'ticker ticker';
+}
+
+.panel-1x1 .header { padding: 0 28px; gap: 16px 28px; }
+.panel-1x1 .info { gap: 24px; padding: 20px 28px; }
+.panel-1x1 .info-text { -webkit-line-clamp: 2; line-clamp: 2; }
+.panel-1x1 .next { gap: 18px; padding: 20px 24px; }
